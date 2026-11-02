@@ -1,7 +1,13 @@
 # Wagonload
+## Intro
 A game with experimental worldgen and antique aesthetic. Wagonload plans to be an in-depth citybuilder set in sprawling and beautiful world generation of all climates. Currently generates a worley map and a voronoi map from a seed.
 
 Inspired by the work of the Minecraft world generation community, specifically mods like Still Life, FreeTerraForged, etc. Also, of course, inspired by my many times gone hiking and the beautiful vistas of Lake O'hara, Yoho, Banff. I made this because I wanted to see more landscapes in less time. I can't be hiking every day and generating an MC world with a good worldgen mod takes longer than a hiking trip, so I wanted to create a game that could do that generation faster and is built around it. The city builder aspirations are mainly from my time playing Kingdoms and Castles and Nova Roma, as well as other management games.
+
+## Usage
+Download the .exe and .pck from the releases page, ensure they are in the same folder, then open the .exe to run.
+
+## Methodology
 
 Built in Godot and GDScript with assets made in Krita.
 
