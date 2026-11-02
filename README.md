@@ -10,7 +10,7 @@ Reference from:
 - https://godotshaders.com/snippet/voronoi/
 - https://docs.godotengine.org/en/stable/
 
-Gemini was consulted many times during development, mostly with making a compute shader which did not actually end up in the final product. A few times I slotted in only its code just to test if its logic even held up - this code is not present anymore and was only put there temporarily for testing. You might be able to find some in the commit history. All reference from AI was later researched so I could understand the logic.
+Gemini was consulted many times during development, mostly with making a compute shader which did not actually end up in the final product. A few times I slotted in only its code just to test if its logic even held up - this code should not be present anymore and was only put there temporarily for testing. You might be able to find some in the commit history. All reference from AI was later researched so I could understand the logic.
 
 <img width="1920" height="1080" alt="Screenshot 2026-11-01 205443" src="https://github.com/user-attachments/assets/f518acab-810e-4ee8-bed4-87fb2285b39e" />
 
