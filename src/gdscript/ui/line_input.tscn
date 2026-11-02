@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ct41da1iq6o0c"]
+
+[ext_resource type="Script" uid="uid://cwdl1b66xtll6" path="res://src/gdscript/ui/line_input.gd" id="1_jje2d"]
+[ext_resource type="Texture2D" uid="uid://b8vw01bgte7fa" path="res://src/assets/ui/button.png" id="2_6rsr7"]
+[ext_resource type="Texture2D" uid="uid://bgjdje7d5u6u1" path="res://src/assets/ui/input_side.png" id="2_jje2d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6vwsc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_orv0d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pmq32"]
+
+[node name="LineInput" type="LineEdit" unique_id=517881587]
+offset_right = 192.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.22352941, 0.043137256, 0.07450981, 1)
+theme_override_colors/font_selected_color = Color(0.36862746, 0.09411765, 0.14117648, 1)
+theme_override_colors/font_placeholder_color = Color(0.36862746, 0.09411765, 0.14117648, 0.5058824)
+theme_override_colors/caret_color = Color(0.22352941, 0.043137256, 0.07450981, 1)
+theme_override_colors/selection_color = Color(0.36862746, 0.09411765, 0.14117648, 0.5058824)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_6vwsc")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_orv0d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pmq32")
+placeholder_text = "rat"
+script = ExtResource("1_jje2d")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=2013730325]
+z_index = -1
+position = Vector2(85, 44)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_6rsr7")
+
+[node name="Side" type="Sprite2D" parent="." unique_id=2017008532]
+z_index = 1
+position = Vector2(-30, 37)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_jje2d")

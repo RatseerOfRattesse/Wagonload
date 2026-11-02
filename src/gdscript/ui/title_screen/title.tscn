@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dso0his811fji"]
+
+[ext_resource type="Script" uid="uid://y5tj61jglhom" path="res://src/gdscript/ui/title_screen/title.gd" id="1_6xf7c"]
+[ext_resource type="Texture2D" uid="uid://dmbxmbk1jyx3j" path="res://src/assets/title/bg.png" id="1_7n51o"]
+[ext_resource type="Texture2D" uid="uid://cihe06b62mwc3" path="res://src/assets/title/title.png" id="2_1a8k0"]
+[ext_resource type="PackedScene" uid="uid://cnlcsu4dsm8tx" path="res://src/gdscript/ui/button.tscn" id="4_tbdpc"]
+
+[node name="Title" type="Control" unique_id=2145568913]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6xf7c")
+
+[node name="BG" type="TextureRect" parent="." unique_id=309148338]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_7n51o")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=619273620]
+position = Vector2(499, 148)
+texture = ExtResource("2_1a8k0")
+
+[node name="Generate" parent="." unique_id=1270967626 instance=ExtResource("4_tbdpc")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 349.0
+offset_right = 581.0
+offset_bottom = 484.0
+theme_override_font_sizes/font_size = 128
+text = "GENERATE"
+
+[node name="Credits" parent="." unique_id=1633964517 instance=ExtResource("4_tbdpc")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 550.0
+offset_right = 500.0
+offset_bottom = 685.0
+theme_override_font_sizes/font_size = 128
+text = "CREDITS"
+
+[node name="Etc" parent="." unique_id=947137731 instance=ExtResource("4_tbdpc")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 750.0
+offset_right = 366.0
+offset_bottom = 885.0
+theme_override_font_sizes/font_size = 128
+text = "ETC."

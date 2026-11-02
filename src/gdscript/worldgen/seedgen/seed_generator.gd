@@ -12,29 +12,34 @@ extends Node
 var noise = FastNoiseLite.new()
 var rng = RandomNumberGenerator.new()
 
-var dimensions:Vector2i = Vector2i(2048, 1024)
-var l0_seed_coords:Array[Vector2i] = []
-var l0_pixel_map:Array[Array] = []
 var heightmap:Image
 var temp_map:Image
 var humidity_map:Image
 var biome_map:Image
 
+var l0_worley:Image
+var l0_voronoi:Image
+
 ## Core generator function.
 func generate(inputSeed:int):
 	rng.seed = inputSeed
 	
-	shaderNoise(worleyRect, worley, "user://saves/worley.png", inputSeed)
-	shaderNoise(voronoiRect, voronoi, "user://saves/voronoi.png", inputSeed)
-	
-func savePNG(image:Image, path:String):
+	l0_worley = await shader_noise(worleyRect, worley, inputSeed)
+	l0_voronoi = await shader_noise(voronoiRect, voronoi, inputSeed)
+	save_png(l0_worley, "user://saves/worley.png")
+	save_png(l0_voronoi, "user://saves/voronoi.png")
+
+func get_maps() -> Array[Image]:
+	return [l0_worley, l0_voronoi]
+
+func save_png(image:Image, path:String):
 	var error : Error = image.save_png(path)
 	if error == OK:
 		print("OK")
 	else:
 		print("ERROR: ", error)
 
-func shaderNoise(rect:ColorRect, viewport:SubViewport, path:String, inputSeed:int):
+func shader_noise(rect:ColorRect, viewport:SubViewport, inputSeed:int) -> Image:
 	var material:ShaderMaterial = rect.material
 	if material:
 		for i in 4:
@@ -46,4 +51,4 @@ func shaderNoise(rect:ColorRect, viewport:SubViewport, path:String, inputSeed:in
 	await RenderingServer.frame_post_draw
 	var texture = viewport.get_texture()
 	var image = texture.get_image()
-	savePNG(image, path)
+	return image

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cnlcsu4dsm8tx"]
+
+[ext_resource type="StyleBox" uid="uid://br2gcmrg2inot" path="res://src/assets/ui/button_hover.tres" id="1_ei0yr"]
+[ext_resource type="StyleBox" uid="uid://djguf7cge5373" path="res://src/assets/ui/buttonbg.tres" id="1_esxe2"]
+[ext_resource type="StyleBox" uid="uid://w7y6npyj6onk" path="res://src/assets/ui/button_pressed.tres" id="2_n60id"]
+[ext_resource type="Script" uid="uid://brrta3bs2wcbn" path="res://src/gdscript/ui/button.gd" id="4_wg41l"]
+
+[node name="Button" type="Button" unique_id=1270967626]
+offset_left = 23.0
+offset_top = 20.0
+offset_right = 239.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.22511995, 0.043327935, 0.07355886, 1)
+theme_override_colors/font_pressed_color = Color(0.11744516, 0.01364409, 0.026593335, 1)
+theme_override_colors/font_hover_color = Color(0.36972243, 0.09520798, 0.1427882, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.11764706, 0.011764706, 0.02745098, 1)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("1_esxe2")
+theme_override_styles/pressed = ExtResource("2_n60id")
+theme_override_styles/hover = ExtResource("1_ei0yr")
+script = ExtResource("4_wg41l")

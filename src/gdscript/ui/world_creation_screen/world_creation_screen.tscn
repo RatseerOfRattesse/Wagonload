@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cekxft00h6a2d"]
+
+[ext_resource type="Script" uid="uid://r8h03uete5b3" path="res://src/gdscript/ui/world_creation_screen/world_creation_screen.gd" id="1_kxnpf"]
+[ext_resource type="Texture2D" uid="uid://dmbxmbk1jyx3j" path="res://src/assets/title/bg.png" id="2_gpges"]
+[ext_resource type="PackedScene" uid="uid://cnlcsu4dsm8tx" path="res://src/gdscript/ui/button.tscn" id="3_k3omd"]
+[ext_resource type="PackedScene" uid="uid://juakdl3lj2w" path="res://src/gdscript/ui/label.tscn" id="4_k3omd"]
+[ext_resource type="PackedScene" uid="uid://ct41da1iq6o0c" path="res://src/gdscript/ui/line_input.tscn" id="5_08by7"]
+[ext_resource type="Texture2D" uid="uid://b4nr3plf233b6" path="res://src/assets/ui/black.png" id="6_08by7"]
+[ext_resource type="Shader" uid="uid://bk1h4o8d5oq1o" path="res://src/gdscript/ui/fade_edges.gdshader" id="6_eelil"]
+[ext_resource type="Shader" uid="uid://cj5a0lrkrj3f1" path="res://src/gdscript/ui/world_creation_screen/worley_layer.gdshader" id="7_bbihc"]
+[ext_resource type="Shader" uid="uid://vtjlpykotnih" path="res://src/gdscript/ui/world_creation_screen/voronoi_layer.gdshader" id="9_tn0py"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbihc"]
+shader = ExtResource("6_eelil")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eelil"]
+shader = ExtResource("7_bbihc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tn0py"]
+shader = ExtResource("9_tn0py")
+
+[node name="WorldCreationScreen" type="Control" unique_id=1213432843]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_kxnpf")
+
+[node name="BG" type="TextureRect" parent="." unique_id=518757068]
+z_index = -1
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_gpges")
+
+[node name="Preview" parent="." unique_id=1270967626 instance=ExtResource("3_k3omd")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 475.0
+offset_right = 581.0
+offset_bottom = 610.0
+theme_override_font_sizes/font_size = 128
+text = "PREVIEW"
+
+[node name="Title" parent="." unique_id=1580451025 instance=ExtResource("4_k3omd")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 20.0
+offset_right = 907.0
+offset_bottom = 155.0
+theme_override_font_sizes/font_size = 128
+text = "WORLD CREATION"
+
+[node name="SeedInput" parent="." unique_id=517881587 instance=ExtResource("5_08by7")]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 334.0
+offset_right = 579.0
+offset_bottom = 402.0
+placeholder_text = "enter seed..."
+
+[node name="Warning" parent="." unique_id=715527366 instance=ExtResource("4_k3omd")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 220.0
+offset_right = 590.0
+offset_bottom = 288.0
+text = "please enter a seed:"
+
+[node name="Layers" type="Control" parent="." unique_id=2045926841]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackgroundLayer" type="TextureRect" parent="Layers" unique_id=817707061]
+material = SubResource("ShaderMaterial_bbihc")
+layout_mode = 0
+offset_left = 700.0
+offset_top = 250.0
+offset_right = 1800.0
+offset_bottom = 925.0
+texture = ExtResource("6_08by7")
+expand_mode = 2
+
+[node name="WorleyLayer" type="TextureRect" parent="Layers" unique_id=1825637617]
+z_index = 1
+material = SubResource("ShaderMaterial_eelil")
+layout_mode = 0
+offset_left = 700.0
+offset_top = 250.0
+offset_right = 1800.0
+offset_bottom = 925.0
+texture = ExtResource("6_08by7")
+expand_mode = 2
+
+[node name="VoronoiLayer" type="TextureRect" parent="Layers" unique_id=154842734]
+z_index = 2
+material = SubResource("ShaderMaterial_tn0py")
+layout_mode = 0
+offset_left = 700.0
+offset_top = 250.0
+offset_right = 1800.0
+offset_bottom = 925.0
+texture = ExtResource("6_08by7")
+expand_mode = 2
+
+[node name="LayerButtons" type="Control" parent="." unique_id=58185438]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Worley" parent="LayerButtons" unique_id=519586279 instance=ExtResource("3_k3omd")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 650.0
+offset_right = 366.0
+offset_bottom = 718.0
+text = "Worley: ON"
+
+[node name="Voronoi" parent="LayerButtons" unique_id=617769057 instance=ExtResource("3_k3omd")]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 750.0
+offset_right = 366.0
+offset_bottom = 818.0
+text = "Voronoi: OFF"

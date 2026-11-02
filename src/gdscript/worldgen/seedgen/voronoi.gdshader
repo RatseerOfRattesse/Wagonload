@@ -14,7 +14,8 @@ vec2 makeShitUp(vec2 p) {
 vec3 hash32(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * vec3(443.8975, 397.2973, 491.1871));
 	p3 += dot(p3, p3.yzx + 19.19);
-	return fract((p3.xxy + p3.yzz) * p3.zyx);
+	vec3 temp = fract((p3.xxy + p3.yzz) * p3.zyx);
+	return vec3(dot(temp, vec3(0.299, 0.587, 0.114)));
 }
 
 void fragment() {
