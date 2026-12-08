@@ -46,7 +46,7 @@ func shader_noise(rect:ColorRect, viewport:SubViewport, inputSeed:int) -> Image:
 			@warning_ignore("integer_division")
 			rng.seed = inputSeed + i
 			material.set_shader_parameter("seed" + str(i), rng.randf()*1000)
-			print(rng.randf()*1000)
+			#print(rng.randf()*1000)
 		rng.seed = inputSeed
 	await RenderingServer.frame_post_draw
 	var texture = viewport.get_texture()

@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://w7y6npyj6onk"]
 
-[ext_resource type="Texture2D" uid="uid://bydd4sidu1f7a" path="res://src/assets/ui/button_pressed.png" id="1_7ov1c"]
+[ext_resource type="Texture2D" uid="uid://b8vw01bgte7fa" path="res://src/assets/ui/button.png" id="1_7ov1c"]
 
 [resource]
 texture = ExtResource("1_7ov1c")
@@ -8,3 +8,4 @@ expand_margin_left = 25.0
 expand_margin_top = 25.0
 expand_margin_right = 25.0
 expand_margin_bottom = 25.0
+modulate_color = Color(0.8627451, 0.8627451, 0.8627451, 1)

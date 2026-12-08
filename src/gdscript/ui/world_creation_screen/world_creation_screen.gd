@@ -1,11 +1,12 @@
-extends Control
+extends Screen
 
-@onready var main = get_node("/root/Main")
 var acting_seed:int
 var last_seed:int
 var maps:Array[Image]
 
 func _ready():
+	super()
+	prevScreen = "title_screen"
 	$SeedInput.connect("text_changed", updateSeed)
 	$Preview.connect("pressed", preview_pressed)
 	$LayerButtons/Worley.connect("pressed", toggle_map.bind(1))

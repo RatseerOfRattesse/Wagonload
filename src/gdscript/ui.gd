@@ -1,7 +1,5 @@
 extends Control
 
-@onready var world_creation_screen = preload("res://src/gdscript/ui/world_creation_screen/world_creation_screen.tscn")
-
 var currentScreen:Node
 
 func instantiate(scene:PackedScene):
@@ -13,7 +11,6 @@ func instantiate(scene:PackedScene):
 func parse_ui_context(context:String):
 	match context:
 		"world_creation":
-			init_world_creation()
-
-func init_world_creation():
-	instantiate(world_creation_screen)
+			instantiate(load("res://src/gdscript/ui/world_creation_screen/world_creation_screen.tscn"))
+		"title_screen":
+			instantiate(load("res://src/gdscript/ui/title_screen/title.tscn"))

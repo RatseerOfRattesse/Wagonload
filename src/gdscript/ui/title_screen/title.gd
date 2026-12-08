@@ -1,8 +1,8 @@
-extends Control
-
-@onready var main = get_node("/root/Main")
+extends Screen
 
 func _ready():
+	super()
+	prevScreen = "title_screen"
 	$Generate.connect("pressed", generate_pressed)
 	$Credits.connect("pressed", credits_pressed)
 	$Etc.connect("pressed", etc_pressed)

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="wagonload-0.1beta">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/build/linux/wagonload-0.1beta.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
