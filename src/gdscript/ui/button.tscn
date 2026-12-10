@@ -7,9 +7,9 @@
 
 [node name="Button" type="Button" unique_id=1270967626]
 offset_left = 23.0
-offset_top = 20.0
+offset_top = 25.0
 offset_right = 215.0
-offset_bottom = 84.0
+offset_bottom = 89.0
 theme_override_colors/font_color = Color(0.22511995, 0.043327935, 0.07355886, 1)
 theme_override_colors/font_pressed_color = Color(0.11744516, 0.01364409, 0.026593335, 1)
 theme_override_colors/font_hover_color = Color(0.36972243, 0.09520798, 0.1427882, 1)

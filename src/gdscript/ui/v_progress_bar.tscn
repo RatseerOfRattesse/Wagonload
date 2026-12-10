@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dithfioiuj218"]
+
+[ext_resource type="Texture2D" uid="uid://bblvbl4yc5meb" path="res://src/assets/ui/bar/vprogressbar.png" id="1_erssg"]
+[ext_resource type="Texture2D" uid="uid://ba3e1jqa6dpwf" path="res://src/assets/ui/bar/vprogressbar_top.png" id="2_8gxvy"]
+[ext_resource type="Texture2D" uid="uid://d3ryt6uslbbcr" path="res://src/assets/ui/bar/vprogressbar_progress.png" id="3_8ab7o"]
+[ext_resource type="Script" uid="uid://dv7c5565iglwt" path="res://src/gdscript/ui/v_progress_bar.gd" id="4_8gxvy"]
+[ext_resource type="Texture2D" uid="uid://dxuqilgenbjk4" path="res://src/assets/ui/icons/back.png" id="4_t3k3l"]
+
+[node name="VProgressBar" type="TextureProgressBar" unique_id=1226787270]
+offset_right = 250.0
+offset_bottom = 1000.0
+fill_mode = 2
+nine_patch_stretch = true
+stretch_margin_left = 125
+stretch_margin_top = 215
+stretch_margin_right = 125
+stretch_margin_bottom = 300
+texture_under = ExtResource("1_erssg")
+texture_over = ExtResource("2_8gxvy")
+texture_progress = ExtResource("3_8ab7o")
+script = ExtResource("4_8gxvy")
+
+[node name="Label" type="Label" parent="." unique_id=1518839978]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 182.0
+offset_right = 159.0
+offset_bottom = 1234.0
+theme_override_colors/font_color = Color(0.584958, 0.18689081, 0.23997638, 1)
+theme_override_colors/font_shadow_color = Color(0.1820262, 0.032971755, 0.052156337, 1)
+theme_override_constants/line_spacing = -15
+theme_override_font_sizes/font_size = 48
+text = "L
+A
+B
+E
+L"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=910737021]
+position = Vector2(122, 115)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_t3k3l")

@@ -1,3 +1,21 @@
 [gd_resource type="Theme" format=3 uid="uid://fu4txgb1jelc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1u34"]
+bg_color = Color(0.78, 0.68197995, 0.5538, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smn8j"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.18624893, 0.06895852, 0.033519093, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [resource]
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_s1u34")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_smn8j")

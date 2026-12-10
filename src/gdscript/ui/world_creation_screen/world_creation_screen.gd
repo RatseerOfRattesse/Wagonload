@@ -9,8 +9,8 @@ func _ready():
 	prevScreen = "title_screen"
 	$SeedInput.connect("text_changed", updateSeed)
 	$Preview.connect("pressed", preview_pressed)
-	$LayerButtons/Worley.connect("pressed", toggle_map.bind(1))
-	$LayerButtons/Voronoi.connect("pressed", toggle_map.bind(2))
+	$LayersContainer/LayerButtons/Worley.connect("pressed", toggle_map.bind(1))
+	$LayersContainer/LayerButtons/Voronoi.connect("pressed", toggle_map.bind(2))
 	$Layers/VoronoiLayer.hide()
 
 func updateSeed(input:String):
