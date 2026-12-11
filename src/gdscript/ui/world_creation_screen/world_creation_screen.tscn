@@ -5,24 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://cnlcsu4dsm8tx" path="res://src/gdscript/ui/button.tscn" id="3_k3omd"]
 [ext_resource type="PackedScene" uid="uid://juakdl3lj2w" path="res://src/gdscript/ui/label.tscn" id="4_k3omd"]
 [ext_resource type="PackedScene" uid="uid://ct41da1iq6o0c" path="res://src/gdscript/ui/line_input.tscn" id="5_08by7"]
-[ext_resource type="Texture2D" uid="uid://b4nr3plf233b6" path="res://src/assets/ui/black.png" id="6_08by7"]
-[ext_resource type="Shader" uid="uid://bk1h4o8d5oq1o" path="res://src/gdscript/ui/fade_edges.gdshader" id="6_eelil"]
-[ext_resource type="Shader" uid="uid://cj5a0lrkrj3f1" path="res://src/gdscript/ui/world_creation_screen/worley_layer.gdshader" id="7_bbihc"]
-[ext_resource type="Shader" uid="uid://vtjlpykotnih" path="res://src/gdscript/ui/world_creation_screen/voronoi_layer.gdshader" id="9_tn0py"]
-[ext_resource type="PackedScene" uid="uid://dithfioiuj218" path="res://src/gdscript/ui/v_progress_bar.tscn" id="10_702fp"]
+[ext_resource type="Texture2D" uid="uid://cuq4kqd26uog1" path="res://src/assets/map/bg.png" id="6_cgmbb"]
+[ext_resource type="Shader" uid="uid://bsntxdhgsfqfy" path="res://src/gdscript/ui/map/fade_map.gdshader" id="6_ny3vq"]
+[ext_resource type="Script" uid="uid://b56vtu3qq24ua" path="res://src/gdscript/map/map_layer.gd" id="9_702fp"]
+[ext_resource type="PackedScene" uid="uid://bf3xjj1krhdm1" path="res://src/gdscript/ui/v_slider.tscn" id="9_cgmbb"]
 [ext_resource type="Theme" uid="uid://fu4txgb1jelc" path="res://src/assets/ui/theme.tres" id="10_ny3vq"]
 [ext_resource type="PackedScene" uid="uid://cvy0n768gab6i" path="res://src/gdscript/ui/icon_button.tscn" id="10_pq2ge"]
 [ext_resource type="Texture2D" uid="uid://0hxemo8fhcu5" path="res://src/assets/ui/icons/visibility.png" id="11_702fp"]
 [ext_resource type="Texture2D" uid="uid://dxuqilgenbjk4" path="res://src/assets/ui/icons/back.png" id="11_ny3vq"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbihc"]
-shader = ExtResource("6_eelil")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eelil"]
-shader = ExtResource("7_bbihc")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tn0py"]
-shader = ExtResource("9_tn0py")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_702fp"]
+shader = ExtResource("6_ny3vq")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05w45"]
 content_margin_top = 20.0
@@ -50,18 +43,18 @@ texture = ExtResource("2_gpges")
 [node name="Preview" parent="." unique_id=243861967 instance=ExtResource("3_k3omd")]
 z_index = 1
 layout_mode = 0
-offset_left = 170.0
+offset_left = 193.0
 offset_top = 415.0
-offset_right = 454.0
+offset_right = 477.0
 offset_bottom = 516.0
 theme_override_font_sizes/font_size = 96
 text = "PREVIEW"
 
 [node name="Title" parent="." unique_id=1580451025 instance=ExtResource("4_k3omd")]
 layout_mode = 0
-offset_left = 165.0
+offset_left = 188.0
 offset_top = 20.0
-offset_right = 922.0
+offset_right = 945.0
 offset_bottom = 155.0
 theme_override_font_sizes/font_size = 128
 text = "WORLD CREATION"
@@ -69,75 +62,60 @@ text = "WORLD CREATION"
 [node name="SeedInput" parent="." unique_id=517881587 instance=ExtResource("5_08by7")]
 z_index = 1
 layout_mode = 0
-offset_left = 200.0
-offset_top = 268.0
-offset_right = 591.0
-offset_bottom = 336.0
+offset_left = 223.0
+offset_top = 278.0
+offset_right = 614.0
+offset_bottom = 346.0
 placeholder_text = "enter seed..."
 
 [node name="Warning" parent="." unique_id=715527366 instance=ExtResource("4_k3omd")]
 z_index = 1
 layout_mode = 0
-offset_left = 170.0
+offset_left = 193.0
 offset_top = 201.0
-offset_right = 390.0
+offset_right = 413.0
 offset_bottom = 235.0
 theme_override_font_sizes/font_size = 32
 text = "please enter a seed:"
 
-[node name="Layers" type="Control" parent="." unique_id=2045926841]
-anchors_preset = 0
-offset_left = 15.0
-offset_right = 55.0
-offset_bottom = 40.0
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2031146651]
+position = Vector2(1280.0001, 576)
+scale = Vector2(0.6, 0.7)
+texture = ExtResource("6_cgmbb")
 
-[node name="BackgroundLayer" type="TextureRect" parent="Layers" unique_id=817707061]
-material = SubResource("ShaderMaterial_bbihc")
-layout_mode = 0
-offset_left = 700.0
-offset_top = 250.0
-offset_right = 1800.0
-offset_bottom = 925.0
-texture = ExtResource("6_08by7")
-expand_mode = 2
+[node name="Layers" type="CanvasGroup" parent="." unique_id=1611917731]
+material = SubResource("ShaderMaterial_702fp")
+position = Vector2(728, 231)
+fit_margin = 0.0
+clear_margin = 0.0
 
 [node name="WorleyLayer" type="TextureRect" parent="Layers" unique_id=1825637617]
-z_index = 1
-material = SubResource("ShaderMaterial_eelil")
-layout_mode = 0
-offset_left = 700.0
-offset_top = 250.0
-offset_right = 1800.0
-offset_bottom = 925.0
-texture = ExtResource("6_08by7")
+offset_right = 1100.0
+offset_bottom = 675.0
 expand_mode = 2
+script = ExtResource("9_702fp")
 
-[node name="VoronoiLayer" type="TextureRect" parent="Layers" unique_id=154842734]
-z_index = 2
-material = SubResource("ShaderMaterial_tn0py")
-layout_mode = 0
-offset_left = 700.0
-offset_top = 250.0
-offset_right = 1800.0
-offset_bottom = 925.0
-texture = ExtResource("6_08by7")
+[node name="VoronoiLayer" type="TextureRect" parent="Layers" unique_id=2027018573]
+offset_right = 1100.0
+offset_bottom = 675.0
 expand_mode = 2
+script = ExtResource("9_702fp")
 
 [node name="Label" parent="." unique_id=1270967626 instance=ExtResource("4_k3omd")]
 layout_mode = 0
-offset_left = 169.0
+offset_left = 192.0
 offset_top = 560.0
-offset_right = 335.0
+offset_right = 358.0
 offset_bottom = 611.0
 theme_override_font_sizes/font_size = 48
 text = "LAYERS"
 
-[node name="VProgressBar" parent="." unique_id=1226787270 instance=ExtResource("10_702fp")]
+[node name="Opacity" parent="." unique_id=1226787270 instance=ExtResource("9_cgmbb")]
 layout_mode = 0
-offset_left = -7.000001
-offset_top = 387.0
-offset_right = 247.0
-offset_bottom = 1333.0
+offset_left = 7.0
+offset_top = 405.0
+offset_right = 227.0
+offset_bottom = 1285.0
 scale = Vector2(0.7, 0.7)
 value = 100.0
 icon = ExtResource("11_702fp")
@@ -145,10 +123,10 @@ label = "LAYER OPACITY"
 
 [node name="LayersContainer" type="ScrollContainer" parent="." unique_id=33619404]
 layout_mode = 0
-offset_left = -358.0
-offset_top = 628.0
-offset_right = -148.0
-offset_bottom = 1023.0
+offset_left = -380.0
+offset_top = 630.0
+offset_right = -170.0
+offset_bottom = 1025.0
 layout_direction = 3
 theme = ExtResource("10_ny3vq")
 theme_override_constants/scrollbar_h_separation = 30
@@ -161,38 +139,21 @@ theme_override_constants/separation = 30
 [node name="Worley" parent="LayersContainer/LayerButtons" unique_id=519586279 instance=ExtResource("3_k3omd")]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Worley: ON"
+text = "Worley: 100%"
 
 [node name="Voronoi" parent="LayersContainer/LayerButtons" unique_id=617769057 instance=ExtResource("3_k3omd")]
+custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Voronoi: OFF"
-
-[node name="Worley2" parent="LayersContainer/LayerButtons" unique_id=1406494671 instance=ExtResource("3_k3omd")]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Worley: ON"
-
-[node name="Worley3" parent="LayersContainer/LayerButtons" unique_id=1044824392 instance=ExtResource("3_k3omd")]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Worley: ON"
-
-[node name="Worley4" parent="LayersContainer/LayerButtons" unique_id=1367403169 instance=ExtResource("3_k3omd")]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Worley: ON"
-
-[node name="Worley5" parent="LayersContainer/LayerButtons" unique_id=234432925 instance=ExtResource("3_k3omd")]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Worley: ON"
+text = "Voronoi: 100%"
 
 [node name="Back" parent="." unique_id=64256942 instance=ExtResource("10_pq2ge")]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 24.0
-offset_right = 275.0
-offset_bottom = 280.0
+offset_left = 51.0
+offset_top = 34.000004
+offset_right = 307.0
+offset_bottom = 290.0
 scale = Vector2(0.4, 0.4)
 icon = ExtResource("11_ny3vq")
+
+[connection signal="value_changed" from="Opacity" to="." method="_on_opacity_value_changed"]

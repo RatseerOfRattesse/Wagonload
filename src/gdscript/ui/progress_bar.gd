@@ -1,3 +1,4 @@
+class_name WGProgressBar
 extends TextureProgressBar
 
 @export var icon:Texture2D

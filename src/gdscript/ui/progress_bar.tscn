@@ -8,12 +8,12 @@
 
 [node name="ProgressBar" type="TextureProgressBar" unique_id=1313483339]
 offset_right = 1000.0
-offset_bottom = 250.0
+offset_bottom = 219.0
 nine_patch_stretch = true
 stretch_margin_left = 215
 stretch_margin_top = 125
 stretch_margin_right = 300
-stretch_margin_bottom = 125
+stretch_margin_bottom = 94
 texture_under = ExtResource("1_uiuiw")
 texture_over = ExtResource("2_vn1lf")
 texture_progress = ExtResource("3_de067")
@@ -21,16 +21,16 @@ script = ExtResource("4_vn1lf")
 
 [node name="Label" type="Label" parent="." unique_id=1446672348]
 layout_mode = 0
-offset_left = 182.0
-offset_top = 103.0
-offset_right = 1223.0
-offset_bottom = 154.0
+offset_left = 160.0
+offset_top = 65.0
+offset_right = 1201.0
+offset_bottom = 116.0
 theme_override_colors/font_color = Color(0.584958, 0.18689081, 0.23997638, 1)
 theme_override_colors/font_shadow_color = Color(0.1820262, 0.032971755, 0.052156337, 1)
 theme_override_font_sizes/font_size = 48
 text = "LABEL"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1559962927]
-position = Vector2(120, 130)
+position = Vector2(92, 93)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_vbjqa")

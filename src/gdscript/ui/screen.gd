@@ -5,6 +5,9 @@ extends Control
 
 var prevScreen:String
 
+func _init(screen: String) -> void:
+	prevScreen = screen
+
 func _ready() -> void:
 	if get_node_or_null("Back"):
 		$Back.connect("pressed", returnScreen)

@@ -3,15 +3,17 @@ extends Screen
 var acting_seed:int
 var last_seed:int
 var maps:Array[Image]
+var lastPressed:int
 
-func _ready():
+func _init() -> void:
+	super("title_screen")
+
+func _ready() -> void:
 	super()
-	prevScreen = "title_screen"
 	$SeedInput.connect("text_changed", updateSeed)
 	$Preview.connect("pressed", preview_pressed)
-	$LayersContainer/LayerButtons/Worley.connect("pressed", toggle_map.bind(1))
-	$LayersContainer/LayerButtons/Voronoi.connect("pressed", toggle_map.bind(2))
-	$Layers/VoronoiLayer.hide()
+	$LayersContainer/LayerButtons/Worley.connect("pressed", toggle_map.bind(0))
+	$LayersContainer/LayerButtons/Voronoi.connect("pressed", toggle_map.bind(1))
 
 func updateSeed(input:String):
 	if input != null:
@@ -30,12 +32,21 @@ func preview_pressed():
 		maps = await main.getSeedMaps()
 		$Layers/WorleyLayer.texture = ImageTexture.create_from_image(maps[0])
 		$Layers/VoronoiLayer.texture = ImageTexture.create_from_image(maps[1])
-
+		
 func toggle_map(index:int):
-	$Layers.get_child(index).visible = !$Layers.get_child(index).visible
-	var state:String
-	if $Layers.get_child(index).visible == true:
-		state = "ON"
+	var button = $LayersContainer/LayerButtons.get_child(index)
+	var layer = $Layers.get_child(index)
+	lastPressed = index
+	if layer.opacity > 50:
+		layer.update_opacity(0)
 	else:
-		state = "OFF"
-	$LayerButtons.get_child(index-1).text = $LayerButtons.get_child(index-1).name + ": " + state
+		layer.update_opacity(100)
+	button.text = button.name + ": " + str(layer.opacity as int) + "%"
+	$Opacity.changeVal(layer.opacity)
+
+
+func _on_opacity_value_changed(value: float) -> void:
+	var button = $LayersContainer/LayerButtons.get_child(lastPressed)
+	var layer = $Layers.get_child(lastPressed)
+	layer.update_opacity(value)
+	button.text = button.name + ": " + str(layer.opacity as int) + "%"

@@ -1,10 +1,8 @@
-extends TextureProgressBar
-
-@export var icon:Texture2D
-@export var label:String
+class_name WGVProgressBar
+extends WGProgressBar
 
 func _ready() -> void:
-	$Sprite2D.texture = icon
+	super()
 	var words = label.split("")
 	var finalText = ""
 	for word in words:

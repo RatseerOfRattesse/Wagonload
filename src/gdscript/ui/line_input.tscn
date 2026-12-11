@@ -22,7 +22,6 @@ theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxEmpty_6vwsc")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_orv0d")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_pmq32")
-placeholder_text = "rat"
 script = ExtResource("1_jje2d")
 
 [node name="BG" type="Sprite2D" parent="." unique_id=2013730325]

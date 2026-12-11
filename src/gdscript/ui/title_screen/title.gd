@@ -1,8 +1,10 @@
 extends Screen
 
+func _init() -> void:
+	super("title_screen")
+
 func _ready():
 	super()
-	prevScreen = "title_screen"
 	$Generate.connect("pressed", generate_pressed)
 	$Credits.connect("pressed", credits_pressed)
 	$Etc.connect("pressed", etc_pressed)
