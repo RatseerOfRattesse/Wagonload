@@ -2,25 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xyfco76c5rix" path="res://src/gdscript/main.gd" id="1_0fxh1"]
 [ext_resource type="Script" uid="uid://tes6ivmv2r5e" path="res://src/gdscript/worldgen/seedgen/seed_generator.gd" id="2_mffk2"]
-[ext_resource type="Shader" uid="uid://cl4asabo1d7ln" path="res://src/gdscript/worldgen/seedgen/worley.gdshader" id="3_euaog"]
-[ext_resource type="Shader" uid="uid://bddcwgecuxsku" path="res://src/gdscript/worldgen/seedgen/voronoi.gdshader" id="4_hmur0"]
 [ext_resource type="Script" uid="uid://dosgjrdlmqfsp" path="res://src/gdscript/ui.gd" id="5_mffk2"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3w6n"]
-shader = ExtResource("3_euaog")
-shader_parameter/cell_density = 10.0
-shader_parameter/seed1 = 1.0
-shader_parameter/seed2 = 1.0
-shader_parameter/seed3 = 1.0
-shader_parameter/seed4 = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0eeoo"]
-shader = ExtResource("4_hmur0")
-shader_parameter/cell_density = 10.0
-shader_parameter/seed1 = 1.0
-shader_parameter/seed2 = 1.0
-shader_parameter/seed3 = 1.0
-shader_parameter/seed4 = 1.0
 
 [node name="Main" type="Node" unique_id=480641196]
 script = ExtResource("1_0fxh1")
@@ -28,24 +10,11 @@ script = ExtResource("1_0fxh1")
 [node name="SeedGenerator" type="Node" parent="." unique_id=1195968493]
 script = ExtResource("2_mffk2")
 
-[node name="WorleyNoise" type="SubViewport" parent="SeedGenerator" unique_id=173019560]
+[node name="Noise" type="SubViewport" parent="SeedGenerator" unique_id=1415679495]
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="ColorRect" type="ColorRect" parent="SeedGenerator/WorleyNoise" unique_id=1739274678]
-material = SubResource("ShaderMaterial_s3w6n")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VoronoiNoise" type="SubViewport" parent="SeedGenerator" unique_id=72169960]
-size = Vector2i(1920, 1080)
-render_target_update_mode = 4
-
-[node name="ColorRect" type="ColorRect" parent="SeedGenerator/VoronoiNoise" unique_id=694569832]
-material = SubResource("ShaderMaterial_0eeoo")
+[node name="ColorRect" type="ColorRect" parent="SeedGenerator/Noise" unique_id=1219048948]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

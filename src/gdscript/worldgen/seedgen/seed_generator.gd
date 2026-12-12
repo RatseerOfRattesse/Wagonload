@@ -4,10 +4,9 @@ extends Node
 ##
 ## These map images are then stored into the save folder and preloaded on loading a save. From there, the [WorldGenerator] upscales noisemaps deterministically to high-res active regions and decides which blocks go where.
 
-@onready var worley = $WorleyNoise
-@onready var worleyRect = $WorleyNoise/ColorRect
-@onready var voronoi = $VoronoiNoise
-@onready var voronoiRect = $VoronoiNoise/ColorRect
+@onready var l0_uplift_shader:Shader = load("res://src/gdscript/worldgen/seedgen/continent1.gdshader")
+@onready var l0_land_sea_shader:Shader = load("res://src/gdscript/worldgen/seedgen/continent1.gdshader")
+var shader_material:ShaderMaterial = ShaderMaterial.new()
 
 var noise = FastNoiseLite.new()
 var rng = RandomNumberGenerator.new()
@@ -17,20 +16,27 @@ var temp_map:Image
 var humidity_map:Image
 var biome_map:Image
 
-var l0_worley:Image
-var l0_voronoi:Image
+var l0_uplift:Image
+var l0_land_sea:Image
+## Range 0.0-1.0, computed as random x+0.125 to x+0.125. The 0.125 boost is to always give it some continents at lower percentages.
+var continent_density:float = 0.3
+## Range 0.0-1.0, skips continents that otherwise would have generated.
+var continent_skip:float = 0.8
+
+var input_seed:int
 
 ## Core generator function.
-func generate(inputSeed:int):
-	rng.seed = inputSeed
+func generate(newSeed:int):
+	input_seed = newSeed
+	rng.seed = input_seed
 	
-	l0_worley = await shader_noise(worleyRect, worley, inputSeed)
-	l0_voronoi = await shader_noise(voronoiRect, voronoi, inputSeed)
-	save_png(l0_worley, "user://saves/worley.png")
-	save_png(l0_voronoi, "user://saves/voronoi.png")
+	l0_land_sea = await shader_noise("l0_land_sea")
+	l0_uplift = await shader_noise("l0_uplift")
+	save_png(l0_uplift, "user://saves/uplift.png")
+	save_png(l0_land_sea, "user://saves/l0_land_sea.png")
 
 func get_maps() -> Array[Image]:
-	return [l0_worley, l0_voronoi]
+	return [l0_uplift, l0_land_sea]
 
 func save_png(image:Image, path:String):
 	var error : Error = image.save_png(path)
@@ -39,16 +45,55 @@ func save_png(image:Image, path:String):
 	else:
 		print("ERROR: ", error)
 
-func shader_noise(rect:ColorRect, viewport:SubViewport, inputSeed:int) -> Image:
-	var material:ShaderMaterial = rect.material
-	if material:
-		for i in 4:
-			@warning_ignore("integer_division")
-			rng.seed = inputSeed + i
-			material.set_shader_parameter("seed" + str(i), rng.randf()*1000)
-			#print(rng.randf()*1000)
-		rng.seed = inputSeed
+func shader_noise(layer_id:String) -> Image:
+	match layer_id:
+		"l0_uplift":
+			init_uplift()
+		"l0_land_sea":
+			init_land_sea()
 	await RenderingServer.frame_post_draw
-	var texture = viewport.get_texture()
+	var texture = $Noise.get_texture()
 	var image = texture.get_image()
 	return image
+	
+func init_uplift():
+	shader_material.set_shader(l0_uplift_shader)
+	
+	seed_quad()
+	
+	$Noise/ColorRect.material = shader_material
+
+func init_land_sea():
+	shader_material.set_shader(l0_land_sea_shader)
+	
+	seed_quad()
+	
+	shader_material.set_shader_parameter("continentSkip", continent_skip)
+	
+	var offsets:Array
+	for i in 3:
+		@warning_ignore("integer_division")
+		rng.seed = input_seed + i
+		offsets.append(rng.randf()*100+400)
+	rng.seed = input_seed
+	shader_material.set_shader_parameter("noiseOffset", Vector3(offsets[0], offsets[1], offsets[2]))
+	
+	var densities:Array
+	for i in 3:
+		@warning_ignore("integer_division")
+		rng.seed = input_seed + i
+		var value:float = rng.randf()*0.1+continent_density
+		densities.append(value)
+	rng.seed = input_seed
+	shader_material.set_shader_parameter("continentDensity", Vector3(densities[0], densities[1], densities[2]))
+	print(densities)
+	
+	$Noise/ColorRect.material = shader_material
+	
+func seed_quad():
+	for i in 4:
+		@warning_ignore("integer_division")
+		rng.seed = input_seed + i
+		shader_material.set_shader_parameter("seed" + str(i), rng.randf()*1000)
+		#print(rng.randf()*1000)
+	rng.seed = input_seed

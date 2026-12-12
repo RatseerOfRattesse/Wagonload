@@ -12,8 +12,8 @@ func _ready() -> void:
 	super()
 	$SeedInput.connect("text_changed", updateSeed)
 	$Preview.connect("pressed", preview_pressed)
-	$LayersContainer/LayerButtons/Worley.connect("pressed", toggle_map.bind(0))
-	$LayersContainer/LayerButtons/Voronoi.connect("pressed", toggle_map.bind(1))
+	$LayersContainer/LayerButtons/L0LandSea.connect("pressed", toggle_map.bind(0))
+	$LayersContainer/LayerButtons/L0Uplift.connect("pressed", toggle_map.bind(1))
 
 func updateSeed(input:String):
 	if input != null:
@@ -30,8 +30,8 @@ func preview_pressed():
 		last_seed = acting_seed
 		main.acting_seed = acting_seed
 		maps = await main.getSeedMaps()
-		$Layers/WorleyLayer.texture = ImageTexture.create_from_image(maps[0])
-		$Layers/VoronoiLayer.texture = ImageTexture.create_from_image(maps[1])
+		$Layers/L0Uplift.texture = ImageTexture.create_from_image(maps[0])
+		$Layers/L0LandSea.texture = ImageTexture.create_from_image(maps[1])
 		
 func toggle_map(index:int):
 	var button = $LayersContainer/LayerButtons.get_child(index)

@@ -89,13 +89,13 @@ position = Vector2(728, 231)
 fit_margin = 0.0
 clear_margin = 0.0
 
-[node name="WorleyLayer" type="TextureRect" parent="Layers" unique_id=1825637617]
+[node name="L0LandSea" type="TextureRect" parent="Layers" unique_id=1825637617]
 offset_right = 1100.0
 offset_bottom = 675.0
 expand_mode = 2
 script = ExtResource("9_702fp")
 
-[node name="VoronoiLayer" type="TextureRect" parent="Layers" unique_id=2027018573]
+[node name="L0Uplift" type="TextureRect" parent="Layers" unique_id=2027018573]
 offset_right = 1100.0
 offset_bottom = 675.0
 expand_mode = 2
@@ -136,16 +136,16 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_05w45")
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Worley" parent="LayersContainer/LayerButtons" unique_id=519586279 instance=ExtResource("3_k3omd")]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Worley: 100%"
-
-[node name="Voronoi" parent="LayersContainer/LayerButtons" unique_id=617769057 instance=ExtResource("3_k3omd")]
+[node name="L0LandSea" parent="LayersContainer/LayerButtons" unique_id=617769057 instance=ExtResource("3_k3omd")]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Voronoi: 100%"
+
+[node name="L0Uplift" parent="LayersContainer/LayerButtons" unique_id=519586279 instance=ExtResource("3_k3omd")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Worley: 100%"
 
 [node name="Back" parent="." unique_id=64256942 instance=ExtResource("10_pq2ge")]
 layout_mode = 0
