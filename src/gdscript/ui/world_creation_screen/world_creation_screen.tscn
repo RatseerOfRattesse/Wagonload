@@ -12,20 +12,20 @@
 [ext_resource type="Theme" uid="uid://fu4txgb1jelc" path="res://src/assets/ui/theme.tres" id="10_ny3vq"]
 [ext_resource type="PackedScene" uid="uid://cvy0n768gab6i" path="res://src/gdscript/ui/icon_button.tscn" id="10_pq2ge"]
 [ext_resource type="Texture2D" uid="uid://0hxemo8fhcu5" path="res://src/assets/ui/icons/visibility.png" id="11_702fp"]
+[ext_resource type="PackedScene" uid="uid://mw7ji58aljew" path="res://src/gdscript/ui/world_creation_screen/layer_button.tscn" id="11_cgmbb"]
 [ext_resource type="Texture2D" uid="uid://dxuqilgenbjk4" path="res://src/assets/ui/icons/back.png" id="11_ny3vq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_702fp"]
 shader = ExtResource("6_ny3vq")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05w45"]
-content_margin_top = 20.0
-content_margin_right = 25.0
-content_margin_bottom = 25.0
-bg_color = Color(0.75, 0.64375, 0.5625, 0.5019608)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_color = Color(0.30523598, 0.11441701, 0.110265456, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcog2"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+bg_color = Color(0.10795, 0.0459, 0.17, 0.41568628)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_color = Color(0.85, 0.84575003, 0.7225, 1)
 border_blend = true
 
 [node name="WorldCreationScreen" type="Control" unique_id=1213432843]
@@ -105,7 +105,7 @@ script = ExtResource("9_702fp")
 layout_mode = 0
 offset_left = 192.0
 offset_top = 560.0
-offset_right = 358.0
+offset_right = 453.0
 offset_bottom = 611.0
 theme_override_font_sizes/font_size = 48
 text = "LAYERS"
@@ -121,31 +121,29 @@ value = 100.0
 icon = ExtResource("11_702fp")
 label = "LAYER OPACITY"
 
-[node name="LayersContainer" type="ScrollContainer" parent="." unique_id=33619404]
+[node name="LayersContainer" type="ScrollContainer" parent="." unique_id=1377503622]
 layout_mode = 0
-offset_left = -380.0
+offset_left = -1190.0
 offset_top = 630.0
 offset_right = -170.0
-offset_bottom = 1025.0
+offset_bottom = 1933.3333
+scale = Vector2(0.3, 0.3)
 layout_direction = 3
 theme = ExtResource("10_ny3vq")
 theme_override_constants/scrollbar_h_separation = 30
-theme_override_styles/panel = SubResource("StyleBoxFlat_05w45")
+theme_override_styles/panel = SubResource("StyleBoxFlat_vcog2")
 
 [node name="LayerButtons" type="VBoxContainer" parent="LayersContainer" unique_id=285668794]
 layout_mode = 2
-theme_override_constants/separation = 30
+theme_override_constants/separation = 50
 
-[node name="L0LandSea" parent="LayersContainer/LayerButtons" unique_id=617769057 instance=ExtResource("3_k3omd")]
-custom_minimum_size = Vector2(155, 0)
+[node name="L0LandSea" parent="LayersContainer/LayerButtons" unique_id=201944531 instance=ExtResource("11_cgmbb")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Voronoi: 100%"
+layer_name = "Land & Sea"
 
-[node name="L0Uplift" parent="LayersContainer/LayerButtons" unique_id=519586279 instance=ExtResource("3_k3omd")]
+[node name="L0Uplift" parent="LayersContainer/LayerButtons" unique_id=771668352 instance=ExtResource("11_cgmbb")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Worley: 100%"
+layer_name = "Uplift"
 
 [node name="Back" parent="." unique_id=64256942 instance=ExtResource("10_pq2ge")]
 layout_mode = 0

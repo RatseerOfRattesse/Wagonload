@@ -9,3 +9,7 @@ func _ready() -> void:
 func update_opacity(value:float):
 	opacity = value
 	modulate.a = opacity/100
+	if opacity != 0:
+		show()
+	else:
+		hide()

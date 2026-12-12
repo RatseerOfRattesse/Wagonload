@@ -4,6 +4,7 @@ var acting_seed:int
 var last_seed:int
 var maps:Array[Image]
 var lastPressed:int
+var selectedLayerIndex:int
 
 func _init() -> void:
 	super("title_screen")
@@ -12,8 +13,10 @@ func _ready() -> void:
 	super()
 	$SeedInput.connect("text_changed", updateSeed)
 	$Preview.connect("pressed", preview_pressed)
-	$LayersContainer/LayerButtons/L0LandSea.connect("pressed", toggle_map.bind(0))
-	$LayersContainer/LayerButtons/L0Uplift.connect("pressed", toggle_map.bind(1))
+	$LayersContainer/LayerButtons/L0LandSea.connect("visibility", toggle_map.bind(0))
+	$LayersContainer/LayerButtons/L0LandSea.connect("selected", select_layer.bind(0))
+	$LayersContainer/LayerButtons/L0Uplift.connect("visibility", toggle_map.bind(1))
+	$LayersContainer/LayerButtons/L0Uplift.connect("selected", select_layer.bind(1))
 
 func updateSeed(input:String):
 	if input != null:
@@ -32,21 +35,20 @@ func preview_pressed():
 		maps = await main.getSeedMaps()
 		$Layers/L0Uplift.texture = ImageTexture.create_from_image(maps[0])
 		$Layers/L0LandSea.texture = ImageTexture.create_from_image(maps[1])
-		
+
+func select_layer(index:int):
+	selectedLayerIndex = index
+
 func toggle_map(index:int):
 	var button = $LayersContainer/LayerButtons.get_child(index)
 	var layer = $Layers.get_child(index)
 	lastPressed = index
-	if layer.opacity > 50:
-		layer.update_opacity(0)
-	else:
-		layer.update_opacity(100)
-	button.text = button.name + ": " + str(layer.opacity as int) + "%"
-	$Opacity.changeVal(layer.opacity)
-
+	layer.visible = !layer.visible
+	button.updateIcon(layer.visible)
 
 func _on_opacity_value_changed(value: float) -> void:
 	var button = $LayersContainer/LayerButtons.get_child(lastPressed)
 	var layer = $Layers.get_child(lastPressed)
 	layer.update_opacity(value)
-	button.text = button.name + ": " + str(layer.opacity as int) + "%"
+	layer.show()
+	button.update(layer.opacity)

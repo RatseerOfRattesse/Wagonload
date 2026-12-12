@@ -4,8 +4,8 @@ extends Node
 ##
 ## These map images are then stored into the save folder and preloaded on loading a save. From there, the [WorldGenerator] upscales noisemaps deterministically to high-res active regions and decides which blocks go where.
 
-@onready var l0_uplift_shader:Shader = load("res://src/gdscript/worldgen/seedgen/continent1.gdshader")
-@onready var l0_land_sea_shader:Shader = load("res://src/gdscript/worldgen/seedgen/continent1.gdshader")
+@onready var l0_uplift_shader:Shader = load("res://src/gdscript/worldgen/seedgen/l0_uplift.gdshader")
+@onready var l0_land_sea_shader:Shader = load("res://src/gdscript/worldgen/seedgen/l0_land_sea.gdshader")
 var shader_material:ShaderMaterial = ShaderMaterial.new()
 
 var noise = FastNoiseLite.new()
@@ -20,8 +20,8 @@ var l0_uplift:Image
 var l0_land_sea:Image
 ## Range 0.0-1.0, computed as random x+0.125 to x+0.125. The 0.125 boost is to always give it some continents at lower percentages.
 var continent_density:float = 0.3
-## Range 0.0-1.0, skips continents that otherwise would have generated.
-var continent_skip:float = 0.8
+## Range 0.0-1.0, percentage of continents to skip. Skipped continent zones become ocean zones.
+var continent_skip:float = 0.7
 
 var input_seed:int
 
@@ -32,7 +32,7 @@ func generate(newSeed:int):
 	
 	l0_land_sea = await shader_noise("l0_land_sea")
 	l0_uplift = await shader_noise("l0_uplift")
-	save_png(l0_uplift, "user://saves/uplift.png")
+	save_png(l0_uplift, "user://saves/l0_uplift.png")
 	save_png(l0_land_sea, "user://saves/l0_land_sea.png")
 
 func get_maps() -> Array[Image]:
@@ -86,7 +86,7 @@ func init_land_sea():
 		densities.append(value)
 	rng.seed = input_seed
 	shader_material.set_shader_parameter("continentDensity", Vector3(densities[0], densities[1], densities[2]))
-	print(densities)
+	#print(densities)
 	
 	$Noise/ColorRect.material = shader_material
 	

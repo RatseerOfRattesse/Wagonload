@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvy0n768gab6i"]
 
 [ext_resource type="Texture2D" uid="uid://bh3k7auv0fmoq" path="res://src/assets/ui/texturebutton.png" id="1_7650n"]
+[ext_resource type="Texture2D" uid="uid://0hxemo8fhcu5" path="res://src/assets/ui/icons/visibility.png" id="2_knbe1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k6a05"]
 texture = ExtResource("1_7650n")
@@ -27,6 +28,10 @@ offset_top = 11.0
 offset_right = 268.0
 offset_bottom = 267.0
 scale = Vector2(0.5, 0.5)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 0.3529412)
 theme_override_styles/normal = SubResource("StyleBoxTexture_k6a05")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_t483n")
 theme_override_styles/hover = SubResource("StyleBoxTexture_evtk0")
+icon = ExtResource("2_knbe1")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

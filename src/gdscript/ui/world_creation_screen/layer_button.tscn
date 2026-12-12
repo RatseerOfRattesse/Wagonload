@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://mw7ji58aljew"]
+
+[ext_resource type="Script" uid="uid://wxou52p21hvk" path="res://src/gdscript/ui/world_creation_screen/layer_button.gd" id="1_l8a2f"]
+[ext_resource type="PackedScene" uid="uid://cvy0n768gab6i" path="res://src/gdscript/ui/icon_button.tscn" id="2_oo5sv"]
+[ext_resource type="Texture2D" uid="uid://0hxemo8fhcu5" path="res://src/assets/ui/icons/visibility.png" id="3_6swf2"]
+[ext_resource type="PackedScene" uid="uid://cnlcsu4dsm8tx" path="res://src/gdscript/ui/button.tscn" id="4_le4fw"]
+
+[node name="LayerButton" type="HBoxContainer" unique_id=509311715]
+anchors_preset = -1
+anchor_right = 0.483
+anchor_bottom = 0.23700002
+offset_right = 0.6399536
+offset_bottom = 0.039978027
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+script = ExtResource("1_l8a2f")
+
+[node name="Button" parent="." unique_id=1270967626 instance=ExtResource("4_le4fw")]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="IconButton" parent="." unique_id=64256942 instance=ExtResource("2_oo5sv")]
+layout_mode = 2
+icon = ExtResource("3_6swf2")
+
+[connection signal="pressed" from="IconButton" to="." method="_on_toggled"]
