@@ -1,5 +1,3 @@
-//Very thanks to FencerDevLog for this shader tech - https://www.youtube.com/channel/UC6jIGk_OoPy_H52apKLbk1g
-
 shader_type canvas_item;
 
 uniform float edge_threshold : hint_range(0.01, 1.0) = 0.1;
@@ -17,6 +15,7 @@ void fragment() {
 	vec2 px = 1.0 / vec2(textureSize(uplift_1, 0));
 	vec4 center = texture(uplift_1, UV);
 
+	// Sobel edge detection (also scaled slightly so wide blurs detect thicker transitions)
 	vec2 edge_px = px * max(1.0, blur_radius * 0.25);
 	float tl = luminance(texture(uplift_1, UV + vec2(-edge_px.x, -edge_px.y)).rgb);
 	float t  = luminance(texture(uplift_1, UV + vec2( 0.0,       -edge_px.y)).rgb);
@@ -33,6 +32,7 @@ void fragment() {
 
 	float edge_mask = smoothstep(edge_threshold, edge_threshold + 0.25, edge) * blend_strength;
 
+	// Multi-ring radial blur
 	vec4 blurred = center;
 	float total_weight = 1.0;
 	const int DIRECTIONS = 12;
@@ -40,6 +40,7 @@ void fragment() {
 	for (int ring = 1; ring <= blur_quality; ring++) {
 		float ring_frac = float(ring) / float(blur_quality);
 		float radius = blur_radius * ring_frac;
+		// Weight inner samples higher than outer samples (Gaussian-like falloff)
 		float weight = 1.0 - (ring_frac * 0.5);
 
 		for (int i = 0; i < DIRECTIONS; i++) {

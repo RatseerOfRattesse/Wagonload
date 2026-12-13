@@ -69,7 +69,7 @@ func save_png(image:Image, path:String):
 ## Run a shader on the SubViewport and export it as an [Image].
 func shader_noise(layer_id:String) -> Image:
 	match layer_id:
-		"l0_continents":
+		"l0_land_sea":
 			init_land_sea()
 		"l0_uplift_1":
 			init_uplift_1()
