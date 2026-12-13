@@ -2,9 +2,8 @@ extends Screen
 
 var acting_seed:int
 var last_seed:int
-var maps:Array[Image]
+var maps:Dictionary[String, Image]
 var lastPressed:int
-var selectedLayerIndex:int
 
 func _init() -> void:
 	super("title_screen")
@@ -33,11 +32,11 @@ func preview_pressed():
 		last_seed = acting_seed
 		main.acting_seed = acting_seed
 		maps = await main.getSeedMaps()
-		$Layers/L0Uplift.texture = ImageTexture.create_from_image(maps[0])
-		$Layers/L0LandSea.texture = ImageTexture.create_from_image(maps[1])
+		$Layers/L0Uplift.texture = ImageTexture.create_from_image(maps["l0_uplift_1"])
+		$Layers/L0LandSea.texture = ImageTexture.create_from_image(maps["l0_land_sea"])
 
 func select_layer(index:int):
-	selectedLayerIndex = index
+	lastPressed = index
 
 func toggle_map(index:int):
 	var button = $LayersContainer/LayerButtons.get_child(index)

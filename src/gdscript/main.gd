@@ -30,6 +30,6 @@ func updateUI():
 	ui.parse_ui_context(ui_context)
 	last_ui_context = ui_context
 	
-func getSeedMaps() -> Array[Image]:
+func getSeedMaps() -> Dictionary[String, Image]:
 	await seed_generator.generate(acting_seed)
 	return seed_generator.get_maps()

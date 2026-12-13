@@ -1,13 +1,13 @@
 shader_type canvas_item;
 
-uniform float cell_density = 10.0;
+uniform float continent_size = 10.0;
 uniform float seed1 = 1.0;
 uniform float seed2 = 1.0;
 uniform float seed3 = 1.0;
 uniform float seed4 = 1.0;
 
 uniform float continentSkip = 0.7;
-uniform vec3 noiseOffset = vec3(400.3, 450.1, 500.2); //LOOK AT THESE
+uniform vec3 noiseOffset = vec3(400.3, 450.1, 500.2);
 uniform vec3 continentDensity = vec3(0.4, 0.3, 0.4);
 
 vec2 makeShitUp(vec2 p) {
@@ -23,7 +23,7 @@ vec3 hash32(vec2 p, vec2 uv) {
 }
 
 void fragment() {
-	vec2 st = UV * cell_density;
+	vec2 st = UV * continent_size;
 	vec2 current_cell = floor(st);
 	vec2 local_coords = fract(st);
 
