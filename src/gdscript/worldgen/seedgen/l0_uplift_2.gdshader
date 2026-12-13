@@ -1,3 +1,5 @@
+//Very thanks to FencerDevLog for this shader tech - https://www.youtube.com/channel/UC6jIGk_OoPy_H52apKLbk1g
+
 shader_type canvas_item;
 
 uniform float edge_threshold : hint_range(0.01, 1.0) = 0.1;

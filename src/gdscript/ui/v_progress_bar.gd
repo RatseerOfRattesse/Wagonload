@@ -3,8 +3,8 @@ extends WGProgressBar
 
 func _ready() -> void:
 	super()
-	var words = label.split("")
+	var chars = label.split("")
 	var finalText = ""
-	for word in words:
-		finalText += word + "\n"
+	for character in chars:
+		finalText += character + "\n"
 	$Label.text = finalText

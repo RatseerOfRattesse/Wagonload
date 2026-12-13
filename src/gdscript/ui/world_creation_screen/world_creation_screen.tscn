@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://0hxemo8fhcu5" path="res://src/assets/ui/icons/visibility.png" id="11_702fp"]
 [ext_resource type="PackedScene" uid="uid://mw7ji58aljew" path="res://src/gdscript/ui/world_creation_screen/layer_button.tscn" id="11_cgmbb"]
 [ext_resource type="Texture2D" uid="uid://dxuqilgenbjk4" path="res://src/assets/ui/icons/back.png" id="11_ny3vq"]
+[ext_resource type="PackedScene" uid="uid://0822cew8aubs" path="res://src/gdscript/ui/slider.tscn" id="13_npxma"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_702fp"]
 shader = ExtResource("6_ny3vq")
@@ -21,6 +22,14 @@ shader = ExtResource("6_ny3vq")
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcog2"]
 content_margin_left = 40.0
 content_margin_top = 40.0
+bg_color = Color(0.10795, 0.0459, 0.17, 0.41568628)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_color = Color(0.85, 0.84575003, 0.7225, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_npxma"]
 bg_color = Color(0.10795, 0.0459, 0.17, 0.41568628)
 border_width_left = 20
 border_width_top = 20
@@ -89,7 +98,7 @@ position = Vector2(728, 231)
 fit_margin = 0.0
 clear_margin = 0.0
 
-[node name="L0LandSea" type="TextureRect" parent="Layers" unique_id=1825637617]
+[node name="L0Continents" type="TextureRect" parent="Layers" unique_id=1825637617]
 offset_right = 1100.0
 offset_bottom = 675.0
 expand_mode = 2
@@ -101,14 +110,29 @@ offset_bottom = 675.0
 expand_mode = 2
 script = ExtResource("9_702fp")
 
-[node name="Label" parent="." unique_id=1270967626 instance=ExtResource("4_k3omd")]
+[node name="L0Landmass" type="TextureRect" parent="Layers" unique_id=1909690831]
+offset_right = 1100.0
+offset_bottom = 675.0
+expand_mode = 2
+script = ExtResource("9_702fp")
+
+[node name="LayerLabel" parent="." unique_id=1270967626 instance=ExtResource("4_k3omd")]
 layout_mode = 0
-offset_left = 192.0
+offset_left = 169.0
 offset_top = 560.0
-offset_right = 453.0
+offset_right = 382.0
 offset_bottom = 611.0
 theme_override_font_sizes/font_size = 48
 text = "LAYERS"
+
+[node name="OptionLabel" parent="." unique_id=1277153627 instance=ExtResource("4_k3omd")]
+layout_mode = 0
+offset_left = 428.0
+offset_top = 562.0
+offset_right = 578.0
+offset_bottom = 613.0
+theme_override_font_sizes/font_size = 48
+text = "OPTIONS"
 
 [node name="Opacity" parent="." unique_id=1226787270 instance=ExtResource("9_cgmbb")]
 layout_mode = 0
@@ -119,15 +143,16 @@ offset_bottom = 1285.0
 scale = Vector2(0.7, 0.7)
 value = 100.0
 icon = ExtResource("11_702fp")
-label = "LAYER OPACITY"
+label = "OPACITY"
+unit = "%"
 
 [node name="LayersContainer" type="ScrollContainer" parent="." unique_id=1377503622]
 layout_mode = 0
-offset_left = -1190.0
+offset_left = -1167.0
 offset_top = 630.0
-offset_right = -170.0
-offset_bottom = 1933.3333
-scale = Vector2(0.3, 0.3)
+offset_right = -147.0
+offset_bottom = 2190.0
+scale = Vector2(0.25, 0.25)
 layout_direction = 3
 theme = ExtResource("10_ny3vq")
 theme_override_constants/scrollbar_h_separation = 30
@@ -137,13 +162,56 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_vcog2")
 layout_mode = 2
 theme_override_constants/separation = 50
 
-[node name="L0LandSea" parent="LayersContainer/LayerButtons" unique_id=201944531 instance=ExtResource("11_cgmbb")]
+[node name="L0Continents" parent="LayersContainer/LayerButtons" unique_id=201944531 instance=ExtResource("11_cgmbb")]
 layout_mode = 2
-layer_name = "Land & Sea"
+layer_name = "Continents"
 
 [node name="L0Uplift" parent="LayersContainer/LayerButtons" unique_id=771668352 instance=ExtResource("11_cgmbb")]
 layout_mode = 2
 layer_name = "Uplift"
+
+[node name="L0Landmass" parent="LayersContainer/LayerButtons" unique_id=509311715 instance=ExtResource("11_cgmbb")]
+layout_mode = 2
+layer_name = "Landmass"
+
+[node name="OptionsContainer" type="ScrollContainer" parent="." unique_id=819460084]
+layout_mode = 0
+offset_left = -990.0
+offset_top = 630.0
+offset_right = -406.0
+offset_bottom = 1410.0
+scale = Vector2(0.5, 0.5)
+layout_direction = 3
+theme = ExtResource("10_ny3vq")
+theme_override_constants/scrollbar_h_separation = 30
+theme_override_styles/panel = SubResource("StyleBoxFlat_npxma")
+
+[node name="Continents" type="VBoxContainer" parent="OptionsContainer" unique_id=789583218]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContinentSkip" parent="OptionsContainer/Continents" unique_id=1227410509 instance=ExtResource("13_npxma")]
+layout_mode = 2
+value = 70.0
+label = "Continent Skip"
+
+[node name="ContinentSize" parent="OptionsContainer/Continents" unique_id=113657343 instance=ExtResource("13_npxma")]
+layout_mode = 2
+value = 90.0
+label = "Continent Size"
+
+[node name="Landmass" type="VBoxContainer" parent="OptionsContainer" unique_id=1347611575]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SeaLevel" parent="OptionsContainer/Landmass" unique_id=1690710411 instance=ExtResource("13_npxma")]
+layout_mode = 2
+max_value = 1000.0
+value = 350.0
+label = "Sea Level"
+unit = "Y"
 
 [node name="Back" parent="." unique_id=64256942 instance=ExtResource("10_pq2ge")]
 layout_mode = 0
@@ -155,3 +223,6 @@ scale = Vector2(0.4, 0.4)
 icon = ExtResource("11_ny3vq")
 
 [connection signal="value_changed" from="Opacity" to="." method="_on_opacity_value_changed"]
+[connection signal="value_changed" from="OptionsContainer/Continents/ContinentSkip" to="." method="_on_continent_skip_changed"]
+[connection signal="value_changed" from="OptionsContainer/Continents/ContinentSize" to="." method="_on_continent_size_changed"]
+[connection signal="value_changed" from="OptionsContainer/Landmass/SeaLevel" to="." method="_on_sea_level_changed"]

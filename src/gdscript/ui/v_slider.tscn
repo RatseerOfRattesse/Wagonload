@@ -51,8 +51,8 @@ texture = ExtResource("5_gh6s0")
 
 [node name="VSlider" type="VSlider" parent="." unique_id=1406082510]
 layout_mode = 0
-offset_left = 52.57145
-offset_right = 192.57144
+offset_left = 52.0
+offset_right = 192.0
 offset_bottom = 1000.0
 theme_override_icons/grabber = ExtResource("2_sotqh")
 theme_override_icons/grabber_highlight = ExtResource("2_sotqh")

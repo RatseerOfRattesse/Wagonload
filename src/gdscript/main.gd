@@ -29,7 +29,10 @@ func _process(_delta: float) -> void:
 func updateUI():
 	ui.parse_ui_context(ui_context)
 	last_ui_context = ui_context
-	
-func getSeedMaps() -> Dictionary[String, Image]:
+
+func get_seed_options() -> Dictionary[String, Variant]:
+	return $UI/WorldCreationScreen.getOptions()
+
+func get_seed_maps() -> Dictionary[String, Image]:
 	await seed_generator.generate(acting_seed)
 	return seed_generator.get_maps()
