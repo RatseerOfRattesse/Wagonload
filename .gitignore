@@ -17,3 +17,8 @@ mono_crash.*.json
 
 addons/
 @icons picker.html
+
+build/
+build/linux/wagonload-0.1beta.zip
+build/windows/wagonload-0.1beta.exe
+build/windows/wagonload-0.1beta.pck
