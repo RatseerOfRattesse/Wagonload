@@ -32,7 +32,7 @@ func preview_pressed():
 		last_seed = acting_seed
 		main.acting_seed = acting_seed
 		maps = await main.getSeedMaps()
-		$Layers/L0Uplift.texture = ImageTexture.create_from_image(maps["l0_uplift_1"])
+		$Layers/L0Uplift.texture = ImageTexture.create_from_image(maps["l0_uplift_3"])
 		$Layers/L0LandSea.texture = ImageTexture.create_from_image(maps["l0_land_sea"])
 
 func select_layer(index:int):
